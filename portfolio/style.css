@@ -1,0 +1,20 @@
+body {
+    background-color: hsl(229, 57%, 11%);
+    margin: 0;
+    box-sizing: border-box;
+}
+main {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+}
+.bg-desktop-image {
+    background-image: url('bg-desktop.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+div{
+    width: 200px;
+    height: 100px;
+}
+

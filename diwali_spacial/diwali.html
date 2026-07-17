@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diwali Fireworks Show</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f9d71c;
+    overflow: hidden;
+    font-family: sans-serif;
+    text-align: center;
+    transition: background 1s ease;
+  }
+
+  h1 {
+    margin-top: 10vh;
+    color: #222;
+    font-size: 6vw;
+  }
+
+  p {
+    font-size: 4vw;
+  }
+
+  button {
+    padding: 1em 2em;
+    font-size: 4vw;
+    background: #ff4500;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 3vh;
+  }
+
+  button:hover {
+    background: #ff5722;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+  }
+
+  #flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease-out;
+    z-index: 10;
+  }
+
+  .rocket {
+    position: fixed;
+    width: 0.8vw;
+    height: 6vh;
+    border-radius: 50%;
+    box-shadow: 0 0 6px yellow;
+    transform: translateX(-50%);
+  }
+
+  #diwaliText {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10vw;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 30px #ffcc00, 0 0 60px #ff6600;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 9vw; }
+    p, button { font-size: 5vw; }
+    #diwaliText { font-size: 12vw; }
+  }
+</style>
+</head>
+<body>
+<h1>🎇 Happy Diwali! 🎆</h1>
+<p>Click the button to celebrate!</p>
+<button id="celebrateBtn">Celebrate Diwali</button>
+
+<canvas id="fireworks"></canvas>
+<div id="flash"></div>
+<div id="diwaliText">HAPPY DIWALI</div>
+
+<script>
+const btn = document.getElementById("celebrateBtn");
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+const flash = document.getElementById("flash");
+const diwaliText = document.getElementById("diwaliText");
+
+let width = window.innerWidth;
+let height = window.innerHeight;
+canvas.width = width;
+canvas.height = height;
+
+const colors = ['#ff4b1f','#ff9068','#f9d71c','#7cfc00','#00bfff','#ff1493','#ffa500','#ffffff','#ff0000'];
+const sounds = [
+  "https://cdn.pixabay.com/download/audio/2022/03/15/audio_70d98f9875.mp3?filename=fireworks-explosion-6152.mp3",
+  "https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b22e8a03d.mp3?filename=firecracker-small-6154.mp3",
+  "https://cdn.pixabay.com/download/audio/2022/03/15/audio_beb177446b.mp3?filename=fireworks-6163.mp3"
+];
+
+let particles = [];
+
+function playSound() {
+  const s = new Audio(sounds[Math.floor(Math.random() * sounds.length)]);
+  s.volume = 1;
+  s.play().catch(()=>{});
+}
+
+function flashLight(color) {
+  flash.style.background = color;
+  flash.style.opacity = 0.9;
+  setTimeout(() => flash.style.opacity = 0, 200);
+}
+
+function random(min, max) { return Math.random() * (max - min) + min; }
+
+class Particle {
+  constructor(x, y, vx, vy, color, radius) {
+    this.x = x;
+    this.y = y;
+    this.vx = vx;
+    this.vy = vy;
+    this.color = color;
+    this.radius = radius;
+    this.alpha = 1;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.alpha -= 0.02;
+  }
+  draw() {
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+// Flower pattern
+function createFlowerFirework(x, y, color) {
+  const petals = 6;
+  const particlesPerPetal = 12;
+  const maxRadius = Math.max(width, height) * 0.05;
+
+  for (let p = 0; p < petals; p++) {
+    const angleOffset = (2 * Math.PI / petals) * p;
+    for (let i = 0; i < particlesPerPetal; i++) {
+      const t = i / particlesPerPetal;
+      const angle = angleOffset + t * Math.PI / 6;
+      const radius = maxRadius * t;
+      const vx = Math.cos(angle) * radius / 20;
+      const vy = Math.sin(angle) * radius / 20;
+      const particleRadius = Math.max(width, height) * 0.003;
+      particles.push(new Particle(x, y, vx, vy, color, particleRadius));
+    }
+  }
+  flashLight(color);
+  playSound();
+}
+
+// Circle pattern
+function createCircleFirework(x, y, color) {
+  const particlesCount = 60;
+  const radius = Math.max(width, height) * 0.05;
+  for (let i = 0; i < particlesCount; i++) {
+    const angle = (2 * Math.PI / particlesCount) * i;
+    const vx = Math.cos(angle) * radius / 20;
+    const vy = Math.sin(angle) * radius / 20;
+    particles.push(new Particle(x, y, vx, vy, color, Math.max(width,height)*0.003));
+  }
+  flashLight(color);
+  playSound();
+}
+
+// Star pattern
+function createStarFirework(x, y, color) {
+  const spikes = 5;
+  const particlesPerSpike = 8;
+  const maxRadius = Math.max(width, height) * 0.05;
+  for (let s = 0; s < spikes; s++) {
+    const angleOffset = (2 * Math.PI / spikes) * s;
+    for (let i = 0; i < particlesPerSpike; i++) {
+      const t = i / particlesPerSpike;
+      const angle = angleOffset + t * Math.PI/12;
+      const radius = maxRadius * t;
+      const vx = Math.cos(angle) * radius / 20;
+      const vy = Math.sin(angle) * radius / 20;
+      particles.push(new Particle(x, y, vx, vy, color, Math.max(width,height)*0.003));
+    }
+  }
+  flashLight(color);
+  playSound();
+}
+
+// Choose random pattern
+function createRandomPattern(x, y, color) {
+  const patternType = Math.floor(Math.random() * 3);
+  if(patternType === 0) createFlowerFirework(x, y, color);
+  else if(patternType === 1) createCircleFirework(x, y, color);
+  else createStarFirework(x, y, color);
+}
+
+function animate() {
+  ctx.fillStyle = "rgba(0,0,0,0.2)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    p.update();
+    p.draw();
+    if (p.alpha <= 0) particles.splice(i, 1);
+  });
+  requestAnimationFrame(animate);
+}
+
+function launchRocket(xPos) {
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  const rocket = document.createElement('div');
+  rocket.classList.add('rocket');
+  rocket.style.left = `${xPos}px`;
+  rocket.style.bottom = '5vh';
+  rocket.style.background = color;
+  document.body.appendChild(rocket);
+
+  let bottom = height * 0.05;
+  const targetHeight = random(height * 0.5, height * 0.8);
+  const speed = random(height * 0.015, height * 0.025);
+
+  const fly = setInterval(() => {
+    bottom += speed;
+    rocket.style.bottom = `${bottom}px`;
+
+    // Rocket trail spark
+    const spark = document.createElement('div');
+    spark.style.position = 'fixed';
+    spark.style.width = Math.max(width, height) * 0.004 + 'px';
+    spark.style.height = Math.max(width, height) * 0.004 + 'px';
+    spark.style.background = color;
+    spark.style.left = `${xPos + random(-2,2)}px`;
+    spark.style.bottom = `${bottom - 5}px`;
+    spark.style.opacity = 0.8;
+    spark.style.borderRadius = '50%';
+    spark.style.boxShadow = `0 0 6px ${color}`;
+    document.body.appendChild(spark);
+    setTimeout(()=>spark.remove(),300);
+
+    if(bottom >= targetHeight){
+      clearInterval(fly);
+      const rect = rocket.getBoundingClientRect();
+      const explodeX = rect.left + rect.width / 2;
+      const explodeY = rect.top;
+      rocket.remove();
+      createRandomPattern(explodeX, explodeY, color);
+    }
+  },30);
+}
+
+function startFireworkShow(){
+  let count = 0;
+  const total = 20;
+  const interval = setInterval(()=>{
+    launchRocket(random(width*0.1,width*0.9));
+    count++;
+    if(count >= total){
+      clearInterval(interval);
+      setTimeout(showHappyDiwali,2000);
+    }
+  },800);
+}
+
+function showHappyDiwali(){
+  diwaliText.style.opacity = 1;
+  playSound();
+  setTimeout(()=>{
+    diwaliText.style.opacity = 0;
+    setTimeout(backToHome,3000);
+  },4000);
+}
+
+function backToHome(){
+  document.body.style.background="#f9d71c";
+  document.querySelector('h1').style.display='block';
+  document.querySelector('p').style.display='block';
+  btn.style.display='inline-block';
+  canvas.style.display='none';
+}
+
+btn.addEventListener('click',()=>{
+  document.body.style.background="#000";
+  document.querySelector('h1').style.display='none';
+  document.querySelector('p').style.display='none';
+  btn.style.display='none';
+  canvas.style.display='block';
+  animate();
+  startFireworkShow();
+});
+
+window.addEventListener('resize',()=>{
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+});
+</script>
+</body>
+</html>

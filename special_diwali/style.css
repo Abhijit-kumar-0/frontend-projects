@@ -1,0 +1,250 @@
+html,body{
+    margin: 0;
+    padding: 0;
+    /* overflow-x: hidden; */
+    font-family: "Salsa", cursive;
+    
+}
+
+.audio-container audio{
+    border: none;
+    outline: none;
+}
+.hero-section{
+    background-color: rgb(248,166,2);
+    background-image: url('image/orange-backdrop\ 1.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+#jhalar{
+    width: 287px;
+}
+.paragraph-and-audio{
+    margin-left: 236px;
+    margin-top: -162px;
+    font-size: 2.25rem;
+    line-height: 50px;
+    max-width: 474px;
+}
+.audio-container{
+    width: 510px;
+    background-color: #FBD8A4;
+    font-size: .5em;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    border-radius: 45px;
+    padding-left:10px;
+    margin-top: 10px;
+}
+.paragraph-and-audio p{
+    margin-left: 61px;
+}
+img#border{
+    height: 8px;
+    margin-left: 40px;
+
+}
+audio::-webkit-media-controls-panel {
+    background-color: #FBD8A4;
+}
+
+.horizontal-divider{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+.horizontal{
+    height: 4px;
+    width: 496px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+.circle{
+    margin: 30px 0 30px 0;
+    height: 5.5px;
+    width: 5.5px;
+    border-radius: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+.hero-section1 {
+    background-color:rgba(249, 149, 1, 1);
+}
+.hero-section1 img{
+    max-width: 900px;
+    display: block;
+    margin-inline: auto;
+}
+.hero-section1 p{
+    text-align: center;
+    font-size: 3rem;
+    font-family: "Style Script", cursive;
+    margin-bottom: 1rem;
+}
+/* little girl */
+.little-girl{
+    background-color: rgba(249, 149, 1, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.little-girl-content{
+    width: 666px;
+    max-width: 760px;
+    background-color: white;
+    border-radius: 20px;
+    font-size: 45px;
+    padding-left: 50px;
+    padding-right: 60px;
+}
+.little-girl img {
+    width: 286px;
+    display: inline;
+    position: relative;
+    right: 90px;
+}
+/* lakshmi and ganesha */
+
+.lakshmi-and-ganesha {
+    background-color: rgba(249, 149, 1, 1);
+    font-size: 24px;
+}
+.lakshmi-and-ganesha img {
+    max-width: 900px;
+    display: block;
+    margin-inline: auto;
+
+}
+.lakshmi-and-ganesha .horizontal-divider{
+    padding-top: 26px;
+    padding-bottom: 33px;
+}
+.lakshmi-and-ganesha span{
+    font-size: 70px;
+    font-family: "Style Script", cursive;
+    margin-left: 42px;
+}
+.lakshmi-and-ganesha p{
+    margin-left: 80px;
+}
+@media (max-width: 815px) {
+    #jhalar {
+        width: 200px;
+        margin-bottom: 1px;
+    }
+    .deepak-1{
+        display: none;
+    }
+    .deepak-2 {
+        display: block;
+        margin-inline-start: auto;
+        width: 260px;
+    }
+    .paragraph-and-audio {
+        max-width: 576px;
+        margin-top: 0px;
+        margin-left: 0px;
+    }
+    .paragraph-and-audio p {
+    margin: 2px;
+    padding: 20px;
+    font-size: 1.5rem;
+    line-height: 35px;
+    }
+    div.audio-container{
+        width: 300px;
+        height: 53px;
+        margin-left: 10px;
+    }
+    .audio-container span{
+        display: none;
+    }
+    .audio-container img#sound-fluctuate{
+        display: none;
+    }
+    .audio-container audio{
+        border: none;
+        outline: none;
+    }
+    img#border{
+        height: 4px;
+    }
+
+    /* section 2 */
+
+    .hero-section1 img{
+        max-width: 300px;
+    }
+    .horizontal-divider{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+    }
+    .horizontal{
+        width: 130px;
+        height: 2px;
+    }
+    .circle{
+        height: 4px;
+        width: 4px;
+    }
+    .hero-section1 p {
+        font-size: 24px;
+        text-align: center;
+        padding: 0 40px;
+        margin: 15px;
+    }
+    /* page 3 */
+    div.little-girl-content {
+        font-size: 1rem;
+        max-width: 200px;
+        padding: 0px 44px 0px 10px;
+        border-radius: 5px;
+        margin-left: 35px;
+    }
+    section.little-girl img{
+        width: 103px;
+        position: relative;
+        right: 50px;
+    }
+}
+/* page 2 */
+@media (max-width: 815px) {
+    .hero-section1 img{
+        max-width: 300px;
+    }
+    .horizontal-divider{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+    }
+    .horizontal{
+        width: 130px;
+        height: 2px;
+    }
+    .circle{
+        height: 4px;
+        width: 4px;
+    }
+    .hero-section1 p {
+        font-size: 24px;
+        text-align: center;
+        padding: 0 40px;
+        margin: 15px;
+    }
+    .lakshmi-and-ganesha img{
+        max-width: 300px;
+    }
+    .lakshmi-and-ganesha p{
+        font-size: 15px;
+        margin-left: 40px;
+    }
+    .lakshmi-and-ganesha span{
+        font-size: 24px;
+        margin-left: 38px;
+    }
+}

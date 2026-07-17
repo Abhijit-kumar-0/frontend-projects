@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Playlist Player</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #111826;
+      --text: #e6edf3;
+      --muted: #aab3bd;
+      --accent: #3b82f6;
+      --accent-2: #60a5fa;
+      --radius: 18px;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+    }
+    input {
+      width: 80%;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    button {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #player {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16 / 9;
+      background: black;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #thumbnail {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Smart Playlist Player</h2>
+    <input id="playlist" placeholder="Playlist ID (e.g. PL...)" />
+    <input id="videoId" placeholder="Start Video ID (optional)" />
+    <button onclick="preparePlayer()">Load Playlist</button>
+    <div id="status">Idle</div>
+    <div id="player"></div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let player;
+    let listId = '';
+    let videoId = '';
+
+    function preparePlayer() {
+      listId = document.getElementById('playlist').value.trim();
+      videoId = document.getElementById('videoId').value.trim();
+      if (!listId) {
+        updateStatus('Please enter a valid playlist ID.');
+        return;
+      }
+
+      updateStatus('Tap to start playback.');
+      showThumbnail();
+    }
+
+    function showThumbnail() {
+      const thumbId = videoId || 'dQw4w9WgXcQ'; // fallback thumbnail
+      const thumbUrl = `https://img.youtube.com/vi/${thumbId}/hqdefault.jpg`;
+      document.getElementById('player').innerHTML = `
+        <img id="thumbnail" src="${thumbUrl}" alt="Thumbnail" onclick="loadPlayer()" />
+      `;
+    }
+
+function loadPlayer() {
+  updateStatus('Loading player...');
+  document.getElementById('player').innerHTML = `<iframe id="ytplayer" width="100%" height="100%" 
+    src="https://www.youtube.com/embed?listType=playlist&list=${listId}&autoplay=1&modestbranding=1&rel=0&origin=${location.origin}" 
+    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
+
+    function updateStatus(msg) {
+      document.getElementById('status').textContent = msg;
+    }
+  </script>
+</body>
+</html>

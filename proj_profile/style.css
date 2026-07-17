@@ -1,0 +1,95 @@
+body{
+    background-color: rgb(13, 25, 43);
+    text-align: center;
+    color: white;
+    font-family:  "Outfit", sans-serif;
+}
+hr{
+    margin-top: 2px;
+    opacity: .2;
+}
+#icon{
+    position: absolute;
+    background-color: rgba(0, 255, 255, 0.338);
+    margin-top: 24px;
+    padding: 103.5px;
+    border-radius: 10px;
+    z-index: 1;
+    opacity: 0;
+}
+#icon:hover{
+    cursor: pointer;
+    opacity: 1;
+}
+h3:hover{
+    cursor: pointer;
+}
+#avtar:hover{
+    cursor: pointer;
+    color: rgb(0,255,248);
+}
+.Equilibrium{
+    height: 530px;
+    width: 300px;
+    background-color:  rgb(20, 37, 61);
+    border-radius: 10px;
+    box-shadow: 0 25px 1px 15px rgba(8, 5, 5, 0.151), 
+                0 45px 0px 25px  rgba(18, 17, 17, 0.1);                
+    /* to div is set a center */
+    position: fixed;
+    margin: auto;
+    inset: 0;
+}
+.content{
+text-align: left;
+margin: 0px 15px 0px 23px;
+#properties{
+    line-height: 1.5;
+    opacity: 0.5;
+    font-size: 0.9em;
+}
+span{
+    color: rgb(0,255,248);
+    font-size: .9em;
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 7px;
+    transform: translateY(-4px);
+}
+#clk{
+    width: 20px;
+    height: 20px;
+    transform: translateX(70px);
+}
+#tmeleft{
+    display: inline-block;
+    position: relative;
+    top: -4px;
+    left: 75px;
+}
+#image-avatar{
+    margin-top: 15px;
+    border-radius: 100%;
+    box-shadow: 0px 0px 0px 2px  ;
+    width: 30px;
+    
+}
+d{
+    position: relative;
+    opacity: 0.4;
+    top: -10px;
+    left: 15px;
+}
+
+#avtar{
+    display: inline-block;
+    position: relative;
+    top: -10px;
+    left: 20px;
+}
+}
+#pic1{
+    border-radius: 9px;
+    margin-top: 1.5em;
+    width: 85%;
+}

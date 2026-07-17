@@ -1,0 +1,160 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+body {
+    /* background: linear-gradient(to right,#D15445,#8D287f); */
+    font-family: "Merriweather Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    overflow-x: hidden;
+
+}
+.yellow-chakra {
+    position: relative;
+    width: 644px;
+    right: 320px;
+    top: 80px;
+    animation: spin 20s linear infinite;
+}
+
+main {
+    background-color: #F2DDB4;
+    display: flex;
+}
+.hero {
+    margin-bottom: 1px;
+}
+
+@keyframes spin {
+    from {
+    transform: rotate(0deg);
+    }
+    to {
+    transform: rotate(360deg);
+    }
+}
+h1 {
+    font-family: "Playfair Display", serif;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+    font-size: 96px;
+    display: inline;
+}
+.content {
+    max-width: 1056px;
+    line-height: 100%;
+    font-size: 2rem;
+    grid-column: 2 / 5;
+    transform: translate(-270px, -258px);
+}
+
+.hero-img {
+    display: grid;
+    position: absolute;
+    grid-template-columns: 1fr 1fr 210px;
+    grid-template-rows: 365px 200px;
+    background: linear-gradient(to right, #D15445, #8D287f);
+}
+p {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+    line-height: 44px;
+    max-width:1000px;
+    margin-top: 25px;
+}
+.clip-path {
+    justify-self:right;
+    grid-column: 4 / 5;
+}
+.deepak-1 {
+    transform: translate(10px, 16px);
+}
+.honey {
+    grid-column: 4 / 5;
+    justify-self: self-end;
+    position: absolute;
+    top: 348px;
+}
+.laddu-1 {
+    grid-row: 3/4;
+    grid-column: 4/5;
+    /* transform: translate(55px, -2px); */
+}
+.deepak-2 {
+ grid-row-end: 4;
+ grid-column-end: 4;
+ transform: translate(-265px, 89px);
+}
+
+.laddu {
+ grid-column-end: 4;
+ grid-row-start: 3;
+ transform: translate(-60px, 71px);
+}
+
+.craker-btn {
+    padding: 7px 30px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 530;
+    border: none;
+    outline: none;
+    box-shadow: 3px 3px 10px black;
+}
+.blessings-btn {
+    padding: 7px 30px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 530;
+    /* background: linear-gradient(to right, #D15445, #8D287f); */
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    text-shadow: 2px 2px 2px black;
+    outline: none;
+    box-shadow: 2px 2px 2px black;
+}
+.btn {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+.lakshmi-ganesh-section {
+    display: grid;
+    grid-template-rows: 1.15fr 1fr;
+    grid-template-columns: 1fr 1fr 353px;
+    grid-auto-flow: column;
+}
+.pink-chakra {
+    position: relative;
+    left: 420px;
+    grid-row-start: 2;
+    width: 704px;
+    animation: spin 20s linear infinite;
+}
+.lakshmi-ganesh {
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    display: inline;
+    transform: translate(87px, 151px);
+
+}
+.mandapa {
+    margin: 0px 20px 100px;
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+}
+/* .end-section {
+    display: grid;
+    grid-template-columns: 30px 1fr 1fr;
+    grid-template-rows: 1fr;
+} */
+
+.blue-chakra {
+    position: relative;
+    left: -370px;
+    top: 100px;
+    /* animation: spin 20s linear infinite; */
+}

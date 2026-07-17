@@ -1,0 +1,13 @@
+  .AI{
+    display: flex;
+    justify-content: space-evenly;
+    text-align: center;
+    font-size: 40px;
+    background-color: green;
+    flex-direction: column;
+  }
+#purches-item{
+  width: 200px;
+  height: 40px;
+  background-color: gray;
+}
